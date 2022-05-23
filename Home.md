@@ -96,7 +96,7 @@ The Button object is simply a table with some attributes(variables) and function
 
 ## How to Use
 
-1. Have the function in your code. See [how to do this](https://github.com/JoaoPauloVF/button-function#how-to-get-the-code) on the README.
+1. Have the function in your code. See [how to do this](https://github.com/JoaoPauloVF/Button#how-to-get-the-code) on the README.
 
 2. After this, use it to create new button objects [setting](#paraments) the wished [attributes](#attributes) for them:
     
