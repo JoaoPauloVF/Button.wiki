@@ -8,10 +8,7 @@ Returns a Button object. Buttons have an (x, y) position, booleans that check if
 - [Button Object](#button-object)
     - [Attributes](#attributes)
     - [Functions](#functions)
-- [Examples](#examples)
-    - [Example1](#example1)
-    - [Example2](#example2)
-    - [Example3](#example3)
+- [How to Use](#how-to-use)
 
 ## Paraments
 
@@ -19,7 +16,7 @@ Returns a Button object. Buttons have an (x, y) position, booleans that check if
 
 - **settings:** A key-value table with the button attributes. See them in [Attributes](#attributes).
 
-    **Settings Structure**
+    **settings structure**
     ```
     {
         attr = value,
@@ -42,7 +39,7 @@ The Button object is simply a table with some attributes(variables) and function
 
 - **sprites:** A table with the sprites used by the button.
 
-    **Sprites Structure**
+    **sprites structure**
     ```
     {value1, value2}
     ```
@@ -56,7 +53,7 @@ The Button object is simply a table with some attributes(variables) and function
 
 - **margins:** A table with the limits of the sprite. Use it when the sprite doesn't fill the canvas of the sprite editor.
 
-    **Margins Structure**
+    **margins structure**
     ```
     {
         side=value,
@@ -80,22 +77,92 @@ The Button object is simply a table with some attributes(variables) and function
 
 ### Functions
 
-TODO
-
-- **update:**
+- **update:** Update the sprite, the "pressed" and "released" attributes when the button is pressing or not.
 <br>
 
-- **render:**
+- **render:** Draw the button on the screen.
 <br>
 
-- **centralize:**
+- **centralize:** Centralize the button based on its current position. Use it only once time.
+    
+    **centralize() paraments**
 
-## Examples
+    ```
+    centralize([xAxis=false], [yAxis=false])
+    ```
+    - **xAxis:** Set it true to centralize on the x-axis.
 
-TODO
+    - **yAxis:** The same for the y-axis.
 
-### example1
+## How to Use
 
-### example2
+1. Have the function in your code. See [how to do this](https://github.com/JoaoPauloVF/button-function#how-to-get-the-code) on the README.
 
-### example3
+2. After this, use it to create new button objects [setting](#paraments) the wished [attributes](#attributes) for them:
+    
+    ```
+    --some code
+    
+    function Button(settings)
+    --Button code
+    end
+    
+    newButton = Button({
+        x = 120, y = 50,
+        sprites = {256, 257},
+        scale = 3
+    })
+    newButton.centralize(true, true) --centralize() example
+
+    newButton2 = Button({
+        x = 20, y = 10,
+        sprites = {289, 290},
+        scale = 4,
+        margins = {left=2, right=2}
+    })
+
+    newButton3 = Button({
+        x = 200, y = 68,
+        sprites = {302, 210},
+        scale = 4,
+        margins = {right=2, down=3},
+        colorKey = 2, flip = 1
+    })
+    
+    -- more code
+    ```
+    
+3. Now, in the `TIC()`, use the update and the render function:
+    ```
+    --previous code
+    
+    newButton = Button({
+        x = 120, y = 50,
+        sprites = {256, 257},
+        scale = 3
+    })
+    
+    function TIC()
+        newButton.update()
+        newButton.render()
+    end
+    ```
+    
+4. Lastly, use if statements to associate an action to the button:
+    ```
+    --previous code
+    function TIC()
+        newButton.update()
+
+        if newButton.pressed then
+            -- code here
+        end
+        if newButton.released then
+            -- code here
+        end
+        
+        newButton.render()
+    end
+    ```
+
+You can take an eye at the [demo cartridge](https://tic80.com/play?cart=2795) for some usage examples.
