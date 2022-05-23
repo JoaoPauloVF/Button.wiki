@@ -62,7 +62,7 @@ The Button object is simply a table with some attributes(variables) and function
         side=value
     }
     ```
-    - **side:** The margin side. It can be "up", "down", "left" or "right".
+    - **side:** The margin side. It can be "top", "bottom", "left" or "right".
 
     - **value:** The number of pixels at the sprite editor canvas dislocated from the side. It's zero for default.
 <br>
@@ -77,13 +77,13 @@ The Button object is simply a table with some attributes(variables) and function
 
 ### Functions
 
-- **update:** Update the sprite, the "pressed" and "released" attributes when the button is pressing or not.
+- **update:** It updates the sprite, the "pressed" and "released" attributes when the button is pressing or not.
 <br>
 
-- **render:** Draw the button on the screen.
+- **render:** It draws the button on the screen.
 <br>
 
-- **centralize:** Centralize the button based on its current position. Use it only once time.
+- **centralize:** It centralizes the button based on its current position. Use it only once time.
     
     **centralize() paraments**
 
@@ -125,7 +125,7 @@ The Button object is simply a table with some attributes(variables) and function
         x = 200, y = 68,
         sprites = {302, 210},
         scale = 4,
-        margins = {right=2, down=3},
+        margins = {right=2, bottom=3},
         colorKey = 2, flip = 1
     })
     
@@ -165,4 +165,4 @@ The Button object is simply a table with some attributes(variables) and function
     end
     ```
 
-You can take an eye at the [demo cartridge](https://tic80.com/play?cart=2795) for some usage examples.
+You can look at the [demo cartridge](https://tic80.com/play?cart=2795) for some usage examples.
