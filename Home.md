@@ -1,6 +1,6 @@
 # Button
 
-Returns a Button object. Buttons have an (x, y) position, booleans that check if they are pressing or were released, and a sprite pair for the above cases. Besides this, buttons have updating and rendering functions.
+Returns a Button object. Buttons have an (x, y) position, functions that check if they are pressing or were released, and a sprite pair for these cases. Besides this, they have updating and rendering functions.
 
 ## Table of Contents
 
@@ -21,7 +21,8 @@ Returns a Button object. Buttons have an (x, y) position, booleans that check if
     {
         attr = value,
         attr = value,
-        attr = value
+        attr = value,
+        ...
     }
     ```
      - **attr:** The attribute label.
@@ -70,14 +71,21 @@ The Button object is simply a table with some attributes(variables) and function
 - **changeCursor:** (*Added in v0.2*) A boolean that indicates if the mouse cursor changes when it is on the button. It's true for default.
 <br>
 
-- **pressed:** It's true while the button is pressing.
-<br>
-
-- **released:** It's true only on the frame that the button is released.
-
 ### Functions
 
-- **update:** It updates the sprite, the "pressed" and "released" attributes when the button is pressing or not.
+- **isPressed:** (*Added in v0.3*) It returns true while the button is pressing.
+<br>
+
+- **isReleased:** (*Added in v0.3*) It returns true only on the frame that the button is released.
+<br>
+
+- **getWidth:** (*Added in v0.3*) It returns the button width in screen pixels.
+<br>
+
+- **getHeight:** (*Added in v0.3*) It returns the button height in screen pixels.
+<br>
+
+- **update:** It updates the button state(if it's pressing or releasing), its sprite from on this, and the mouse cursor(when it is on the button).
 <br>
 
 - **render:** It draws the button on the screen.
@@ -154,10 +162,10 @@ The Button object is simply a table with some attributes(variables) and function
     function TIC()
         newButton.update()
 
-        if newButton.pressed then
+        if newButton.isPressed() then
             -- code here
         end
-        if newButton.released then
+        if newButton.isReleased() then
             -- code here
         end
         
